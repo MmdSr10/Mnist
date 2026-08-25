@@ -1,7 +1,7 @@
 from src.data_loader import load_mnist
 from src.preprocessing import normalize_data
 from src.model import build_baseline_model
-
+from src.metrics import plot_training_history
 
 def train_model():
     # Load data
@@ -20,6 +20,11 @@ def train_model():
         epochs=10,
         batch_size=32,
         validation_split=0.1
+    )
+    
+    plot_training_history(
+    history,
+    "baseline_training.png"
     )
 
     # Save model

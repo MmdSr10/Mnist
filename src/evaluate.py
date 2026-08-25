@@ -29,7 +29,11 @@ def evaluate_model():
 
     predicted_labels = predictions.argmax(axis=1)
 
-    plot_confusion_matrix(y_test, predicted_labels)
+    plot_confusion_matrix(
+    y_test,
+    predicted_labels,
+    "baseline_confusion_matrix.png"
+    )
     
     return y_test, predicted_labels
 
